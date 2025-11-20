@@ -1,0 +1,12 @@
+type: sine
+Fs: 96000.0
+N: 8192
+f0: 1000.0
+amp: 0.95  # 接近满幅以观察软限幅效果
+phase_deg: 0.0
+seed: 42
+realism:
+  soft_clip:
+    enable: true
+    strength: 3.0
+meta: 软限幅（tanh强度=3.0），观察顶部圆润与奇次谐波

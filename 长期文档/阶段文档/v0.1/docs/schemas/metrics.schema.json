@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "metrics.schema.json",
+  "title": "simgen metrics.json schema v0.1",
+  "type": "object",
+  "required": ["fs", "n", "window", "ch1"],
+  "properties": {
+    "fs": { "type": "number", "description": "Sampling rate in Hz" },
+    "n": { "type": "integer", "minimum": 1, "description": "Sample count" },
+    "window": { "type": "string", "description": "FFT window name (e.g., rect/hann/hamming/blackman/kaiser[:beta])" },
+    "bin_width": { "type": "number", "description": "Δf = fs / nfft (if provided)" },
+    "kaiser_beta": { "type": ["number", "null"], "description": "Kaiser beta if applicable" },
+    "delta_phi_est_deg": { "type": ["number", "null"], "description": "Estimated phase diff (deg) between CH1 and CH2" },
+    "ch1": { "$ref": "#/definitions/channelMetrics" },
+    "ch2": { "anyOf": [ {"$ref": "#/definitions/channelMetrics"}, {"type": "null"} ] }
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "basic": {
+      "type": "object",
+      "properties": {
+        "f_est": { "type": "number", "description": "Estimated fundamental frequency (Hz)" },
+        "a_rms": { "type": "number", "description": "RMS amplitude in FS units (FS-peak=1.0)" },
+        "a_rms_dbfs": { "type": "number", "description": "RMS in dBFS, FS-peak=0 dBFS" },
+        "duty": { "type": ["number", "null"], "description": "Duty cycle % for two-level signals" },
+        "meta": {
+          "type": "object",
+          "properties": { "bin_width": { "type": "number" } },
+          "additionalProperties": true
+        }
+      },
+      "required": ["f_est", "a_rms", "a_rms_dbfs"],
+      "additionalProperties": true
+    },
+    "thd": {
+      "type": "object",
+      "properties": {
+        "thd_db": { "type": "number", "description": "THD in dB (2..5th via 3-bin aggregation)" },
+        "h_list_db": { "type": "array", "items": { "type": "number" }, "description": "Per-harmonic dBFS list (optional)" }
+      },
+      "required": ["thd_db"],
+      "additionalProperties": true
+    },
+    "snr": {
+      "type": "object",
+      "properties": {
+        "snr_db": { "type": "number" },
+        "sndr_db": { "type": "number" },
+        "signal_rms": { "type": "number" },
+        "noise_rms": { "type": "number" },
+        "noise_rms_incl": { "type": "number" },
+        "bin_width": { "type": "number" }
+      },
+      "required": ["snr_db"],
+      "additionalProperties": true
+    },
+    "channelMetrics": {
+      "type": "object",
+      "properties": {
+        "f_est": { "type": "number" },
+        "a_rms": { "type": "number" },
+        "a_rms_dbfs": { "type": "number" },
+        "duty": { "type": ["number", "null"] },
+        "meta": { "type": "object", "properties": { "bin_width": { "type": "number" } }, "additionalProperties": true },
+        "thd": { "$ref": "#/definitions/thd" },
+        "snr": { "$ref": "#/definitions/snr" }
+      },
+      "required": ["a_rms_dbfs"],
+      "additionalProperties": true
+    }
+  }
+}

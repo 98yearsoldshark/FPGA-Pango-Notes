@@ -1,0 +1,6 @@
+# Generated signal files (kept out of VCS)
+*.mem
+*.npy
+*.csv
+*.wav
+

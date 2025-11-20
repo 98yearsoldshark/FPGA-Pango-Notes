@@ -1,0 +1,9 @@
+type: sine
+Fs: 96000.0
+N: 8192
+f0: 1000.0
+amp: 1.0
+phase_deg: 0.0
+seed: 42
+# 无 realism，用作基线（满幅正弦，峰值=1.0FS）
+meta: 满幅单音基线：无realism（用于参考与SNR/幅值校准）

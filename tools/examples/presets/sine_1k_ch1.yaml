@@ -1,0 +1,10 @@
+type: sine
+Fs: 96000
+N: 8192
+bits: 8
+f0: 1000
+amp: 0.8
+duty: 0.5
+window: hann
+enable_ch2: false
+seed: 42

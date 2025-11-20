@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verification.schema.json",
+  "title": "simgen verification.json schema v0.1",
+  "type": "object",
+  "required": ["estimates", "tolerances", "pass"],
+  "properties": {
+    "estimates": { "$ref": "#/definitions/estimates" },
+    "targets": { "$ref": "#/definitions/targets" },
+    "tolerances": { "$ref": "#/definitions/tolerances" },
+    "details": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/detailItem" }
+    },
+    "pass": { "type": "boolean" },
+    "suggestions": { "type": "array", "items": { "type": "string" } },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "fs": { "type": "number" },
+        "nfft": { "type": "integer" },
+        "bin_width": { "type": "number" },
+        "window": { "type": "string" },
+        "coherent_gain": { "type": "number" },
+        "kaiser_beta": { "type": ["number", "null"] }
+      },
+      "additionalProperties": true
+    }
+  },
+  "definitions": {
+    "estimates": {
+      "type": "object",
+      "properties": {
+        "f_est": { "type": "number" },
+        "a_rms_dbfs": { "type": "number" },
+        "duty_pct": { "type": ["number", "null"] },
+        "phase_deg": { "type": ["number", "null"] },
+        "thd_db": { "type": "number" },
+        "snr_db": { "type": "number" },
+        "sndr_db": { "type": "number" },
+        "bin_width": { "type": "number" }
+      },
+      "required": ["f_est", "a_rms_dbfs"],
+      "additionalProperties": true
+    },
+    "targets": {
+      "type": "object",
+      "properties": {
+        "f0": { "type": "number" },
+        "a_rms_dbfs": { "type": "number" },
+        "duty_pct": { "type": "number" },
+        "phase_deg": { "type": "number" },
+        "thd_db": { "type": "number" },
+        "snr_db": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "tolerances": {
+      "type": "object",
+      "properties": {
+        "f_bin_factor": { "type": "number", "description": "frequency tolerance multiple of bin width" },
+        "a_dbfs_abs": { "type": "number" },
+        "thd_db_abs": { "type": "number" },
+        "snr_db_abs": { "type": "number" },
+        "duty_pct_abs": { "type": "number" },
+        "phase_deg_abs": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "detailItem": {
+      "type": "object",
+      "properties": {
+        "estimate": { "type": "number" },
+        "target": { "type": ["number", "null"] },
+        "error": { "type": "number" },
+        "tolerance": { "type": "number" },
+        "pass": { "type": "boolean" }
+      },
+      "required": ["estimate", "tolerance", "pass"],
+      "additionalProperties": true
+    }
+  }
+}

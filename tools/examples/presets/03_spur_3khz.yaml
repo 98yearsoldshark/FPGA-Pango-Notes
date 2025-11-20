@@ -1,0 +1,12 @@
+type: sine
+Fs: 96000.0
+N: 8192
+f0: 1000.0
+amp: 0.8
+phase_deg: 0.0
+seed: 42
+realism:
+  spurs:
+    - f_hz: 3000.0
+      amp_dbfs: -50.0
+meta: 单音+3 kHz 杂散（spur=-50 dBFS），便于频谱识别

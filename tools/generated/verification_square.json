@@ -1,0 +1,58 @@
+{
+  "estimates": {
+    "f_est": 1000.1812970845052,
+    "a_rms_dbfs": -1.9382001307312877,
+    "duty_pct": 60.5712890625,
+    "phase_deg": null,
+    "thd_db": -6.8273634366432425,
+    "snr_db": 8.64105760396231,
+    "sndr_db": 4.629911656850258,
+    "bin_width": 11.71875
+  },
+  "targets": {
+    "f0": 1000.0,
+    "duty_pct": 60.0,
+    "a_rms_dbfs": -1.938200260161128
+  },
+  "tolerances": {
+    "f_bin_factor": 0.25,
+    "a_dbfs_abs": 0.5,
+    "thd_db_abs": 0.5,
+    "snr_db_abs": 1.0,
+    "duty_pct_abs": 1.0,
+    "phase_deg_abs": 1.0
+  },
+  "details": {
+    "frequency": {
+      "estimate": 1000.1812970845052,
+      "target": 1000.0,
+      "error": 0.18129708450521775,
+      "tolerance": 2.9296875,
+      "pass": true
+    },
+    "amplitude": {
+      "estimate": -1.9382001307312877,
+      "target": -1.938200260161128,
+      "error": 1.2942984017882964e-07,
+      "tolerance": 0.5,
+      "pass": true
+    },
+    "duty": {
+      "estimate": 60.5712890625,
+      "target": 60.0,
+      "error": 0.5712890625,
+      "tolerance": 1.0,
+      "pass": true
+    }
+  },
+  "pass": true,
+  "meta": {
+    "fs": 96000.0,
+    "nfft": 8192,
+    "bin_width": 11.71875,
+    "window": "hann",
+    "coherent_gain": 0.49993896484375,
+    "kaiser_beta": null
+  },
+  "suggestions": []
+}

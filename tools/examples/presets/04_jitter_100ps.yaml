@@ -1,0 +1,12 @@
+type: sine
+Fs: 96000.0
+N: 8192
+f0: 20000.0  # 高频更能体现采样抖动带来的底噪抬升
+amp: 0.8
+phase_deg: 0.0
+seed: 42
+realism:
+  jitter:
+    rms_ps: 100.0
+    seed: 123
+meta: 采样抖动100 ps（轻度），f0=20 kHz，底噪抬升较轻微

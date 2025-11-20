@@ -1,0 +1,11 @@
+type: sine
+Fs: 96000
+N: 8192
+bits: 8
+f0: 1000
+amp: 0.7
+window: kaiser:14
+enable_ch2: true
+delta_phi_deg: 30
+delta_amp_db: -1.0
+seed: 7

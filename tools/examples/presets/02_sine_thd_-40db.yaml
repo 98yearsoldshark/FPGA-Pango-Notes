@@ -1,0 +1,12 @@
+type: sine
+Fs: 96000.0
+N: 8192
+f0: 1000.0
+amp: 0.7  # 适度降低以避免谐波叠加后触顶
+phase_deg: 0.0
+seed: 42
+realism:
+  harmonics:
+    target_thd_db: -40
+    orders: [2,3,4,5]
+meta: 目标THD=-40 dB（2-5次谐波等分注入）
